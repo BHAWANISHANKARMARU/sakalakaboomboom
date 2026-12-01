@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import Playground from "@/components/Playground";
 
-export const metadata: Metadata = { title: "Python Playground — Seekho" };
+export const metadata: Metadata = {
+  title: "Online Python Interpreter and Playground",
+  description: "Run Python code online in your browser. Practice Python with an editable example, standard input and instant output.",
+  alternates: { canonical: "/python-playground" },
+};
 
 export default function PythonPlayground() {
   return (

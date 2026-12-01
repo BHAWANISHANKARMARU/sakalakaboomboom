@@ -40,7 +40,7 @@ export default function HomeView() {
         <div className="rounded-2xl border-2 border-line p-6 sm:p-8">
           <div className="text-4xl">👋</div>
           <h1 className="mt-3 text-3xl font-black sm:text-4xl">
-            {started ? tr(t("Welcome back!", "फिर से स्वागत है!", "Welcome back!")) : tr(t("Namaste! Let's code", "नमस्ते! चलो कोडिंग सीखें", "Namaste! Chalo coding seekhein"))}
+            {started ? tr(t("Welcome back!", "फिर से स्वागत है!", "Welcome back!")) : tr(t("Learn C++ and Python online", "C++ और Python ऑनलाइन सीखें", "C++ aur Python online seekho"))}
           </h1>
           <p className="lesson mt-2 max-w-xl text-muted">
             {tr(t(

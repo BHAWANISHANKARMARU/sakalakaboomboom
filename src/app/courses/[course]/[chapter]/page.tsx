@@ -8,8 +8,13 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ course: string; chapter: string }> }) {
   const { course, chapter } = await params;
-  const ch = getCourse(course)?.chapters.find((x) => x.slug === chapter);
-  return { title: ch ? `${ch.title.en} — Seekho` : "Seekho" };
+  const track = getCourse(course);
+  const ch = track?.chapters.find((x) => x.slug === chapter);
+  return ch && track ? {
+    title: `${ch.title.en} · ${track.title.en}`,
+    description: ch.intro.en.replace(/[`*]/g, ""),
+    alternates: { canonical: `/courses/${course}/${chapter}` },
+  } : {};
 }
 
 export default async function ChapterPage({ params }: { params: Promise<{ course: string; chapter: string }> }) {

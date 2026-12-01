@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { ui, useLang } from "@/lib/i18n";
 import { useXp } from "@/lib/xp";
 import LangSwitch from "./LangSwitch";
+import { siteName } from "@/lib/site";
 import { courses } from "@/content";
 import ThemeToggle from "./ThemeToggle";
 
@@ -22,11 +23,11 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b-2 border-line bg-bg">
       <div className="mx-auto flex h-14 max-w-[1400px] items-center gap-5 px-4">
-        <Link href="/" className="flex shrink-0 items-center gap-2 font-black">
+        <Link href="/" aria-label={siteName} className="flex shrink-0 items-center gap-2 font-black">
           <span className="grid h-8 w-8 place-items-center rounded-lg bg-accent font-mono text-xs text-white shadow-[0_3px_0_var(--accent-dark)]">
-            C++
+            SB
           </span>
-          <span className="hidden text-lg sm:inline">Seekho</span>
+          <span className="hidden text-lg sm:inline">{siteName}</span>
         </Link>
         <nav className="flex min-w-0 items-center gap-1 overflow-x-auto text-sm font-bold">
           {links.map((l) => (
