@@ -1,0 +1,326 @@
+@import "tailwindcss";
+
+/* Friendly learning-app palette, light and dark. */
+:root {
+  --bg: #ffffff;
+  --surface: #f6f7f9;
+  --surface-2: #eceef2;
+  --ink: #1d2433;
+  --muted: #5f6b7a;
+  --faint: #98a2b0;
+  --line: #e3e6eb;
+  --line-strong: #cfd4dc;
+
+  --accent: #2f7cf6;
+  --accent-dark: #1d5fd1;
+  --accent-soft: #e9f1ff;
+  --ok: #21a35b;
+  --ok-dark: #167a43;
+  --ok-soft: #e4f7ec;
+  --bad: #e5484d;
+  --bad-dark: #b83237;
+  --bad-soft: #fdeced;
+  --warn: #f59e0b;
+  --warn-dark: #b77604;
+  --warn-soft: #fff5df;
+
+  --code-bg: #f7f8fa;
+  --code-fg: #1d2433;
+  --tok-kw: #cf222e;
+  --tok-ty: #0550ae;
+  --tok-str: #0a7a3b;
+  --tok-num: #b35900;
+  --tok-com: #8a94a3;
+  --tok-pre: #8250df;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1621;
+    --surface: #162030;
+    --surface-2: #1f2b3c;
+    --ink: #e7edf5;
+    --muted: #9aa8b8;
+    --faint: #66758a;
+    --line: #233245;
+    --line-strong: #30425a;
+
+    --accent: #4c8dff;
+    --accent-dark: #2a62c9;
+    --accent-soft: #16253d;
+    --ok: #2fbf6c;
+    --ok-dark: #1d874b;
+    --ok-soft: #12291d;
+    --bad: #ff6166;
+    --bad-dark: #c4444a;
+    --bad-soft: #321a1e;
+    --warn: #ffb020;
+    --warn-dark: #c4850f;
+    --warn-soft: #2f2611;
+
+    --code-bg: #111a27;
+    --code-fg: #e7edf5;
+    --tok-kw: #ff7b72;
+    --tok-ty: #79c0ff;
+    --tok-str: #8ee3a7;
+    --tok-num: #ffb86b;
+    --tok-com: #6c7c90;
+    --tok-pre: #d2a8ff;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0f1621;
+  --surface: #162030;
+  --surface-2: #1f2b3c;
+  --ink: #e7edf5;
+  --muted: #9aa8b8;
+  --faint: #66758a;
+  --line: #233245;
+  --line-strong: #30425a;
+
+  --accent: #4c8dff;
+  --accent-dark: #2a62c9;
+  --accent-soft: #16253d;
+  --ok: #2fbf6c;
+  --ok-dark: #1d874b;
+  --ok-soft: #12291d;
+  --bad: #ff6166;
+  --bad-dark: #c4444a;
+  --bad-soft: #321a1e;
+  --warn: #ffb020;
+  --warn-dark: #c4850f;
+  --warn-soft: #2f2611;
+
+  --code-bg: #111a27;
+  --code-fg: #e7edf5;
+  --tok-kw: #ff7b72;
+  --tok-ty: #79c0ff;
+  --tok-str: #8ee3a7;
+  --tok-num: #ffb86b;
+  --tok-com: #6c7c90;
+  --tok-pre: #d2a8ff;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: var(--font-nunito), var(--font-deva), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jb), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-dark: var(--accent-dark);
+  --color-accent-soft: var(--accent-soft);
+  --color-ok: var(--ok);
+  --color-ok-dark: var(--ok-dark);
+  --color-ok-soft: var(--ok-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-code: var(--code-bg);
+  --color-code-fg: var(--code-fg);
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+a.link {
+  color: var(--accent);
+  font-weight: 700;
+}
+a.link:hover {
+  text-decoration: underline;
+}
+
+/* ---------- chunky 3D buttons ---------- */
+.b3 {
+  --lift: 4px;
+  --b3-dark: var(--line-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 14px;
+  padding: 0.75rem 1.4rem;
+  font-weight: 800;
+  font-size: 1rem;
+  line-height: 1.2;
+  border: 2px solid transparent;
+  box-shadow: 0 var(--lift) 0 var(--b3-dark);
+  transition: transform 0.06s ease, box-shadow 0.06s ease, filter 0.15s;
+  user-select: none;
+  white-space: nowrap;
+}
+.b3:hover {
+  filter: brightness(1.06);
+}
+.b3:active:not(:disabled) {
+  transform: translateY(calc(var(--lift) - 1px));
+  box-shadow: 0 1px 0 var(--b3-dark);
+}
+.b3:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.b3-sm {
+  --lift: 3px;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.875rem;
+  border-radius: 11px;
+}
+.b3-green { background: var(--ok); color: #fff; --b3-dark: var(--ok-dark); }
+.b3-blue { background: var(--accent); color: #fff; --b3-dark: var(--accent-dark); }
+.b3-red { background: var(--bad); color: #fff; --b3-dark: var(--bad-dark); }
+.b3-orange { background: var(--warn); color: #fff; --b3-dark: var(--warn-dark); }
+.b3-plain { background: var(--bg); color: var(--ink); border-color: var(--line-strong); --b3-dark: var(--line-strong); }
+.b3-plain:hover { background: var(--surface); filter: none; }
+
+/* quiz answer tiles */
+.tile {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  width: 100%;
+  text-align: left;
+  border: 2px solid var(--line);
+  border-bottom-width: 4px;
+  border-radius: 16px;
+  padding: 0.9rem 1rem;
+  background: var(--bg);
+  transition: background-color 0.12s, border-color 0.12s;
+}
+.tile:hover:not(:disabled) { background: var(--surface); }
+.tile.is-picked { border-color: var(--accent); background: var(--accent-soft); }
+.tile.is-right { border-color: var(--ok); background: var(--ok-soft); }
+.tile.is-wrong { border-color: var(--bad); background: var(--bad-soft); }
+.tile-key {
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  flex-shrink: 0;
+  border: 2px solid var(--line-strong);
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+/* lesson reading text */
+.lesson {
+  font-size: 1.14rem;
+  line-height: 1.8;
+}
+.lesson code,
+.rich code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background: var(--surface-2);
+  padding: 0.1em 0.38em;
+  border-radius: 6px;
+}
+.lesson b,
+.rich b {
+  font-weight: 800;
+}
+
+pre.code {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  line-height: 1.65;
+  tab-size: 4;
+}
+.tok-kw { color: var(--tok-kw); }
+.tok-ty { color: var(--tok-ty); }
+.tok-str { color: var(--tok-str); }
+.tok-num { color: var(--tok-num); }
+.tok-com { color: var(--tok-com); font-style: italic; }
+.tok-pre { color: var(--tok-pre); }
+
+/* small generic button, used in tool bars */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.35rem 0.8rem;
+  border-radius: 9px;
+  border: 2px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+}
+.btn:hover { background: var(--surface); }
+
+/* animations */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+.rise { animation: rise 0.28s ease-out both; }
+
+@keyframes slide-up {
+  from { transform: translateY(100%); }
+  to { transform: none; }
+}
+.slide-up { animation: slide-up 0.22s ease-out both; }
+
+@keyframes pop {
+  0% { transform: scale(0.6); opacity: 0; }
+  70% { transform: scale(1.12); }
+  100% { transform: scale(1); opacity: 1; }
+}
+.pop { animation: pop 0.35s ease-out both; }
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent); }
+  100% { box-shadow: 0 0 0 14px transparent; }
+}
+.pulse-ring { animation: pulse-ring 1.6s ease-out infinite; }
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+.shake { animation: shake 0.3s ease-in-out; }
+
+.confetti {
+  position: absolute;
+  top: -20px;
+  border-radius: 2px;
+  animation-name: fall;
+  animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1);
+  animation-fill-mode: forwards;
+}
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(760deg); }
+}
+
+/* learning path zig-zag: smaller swing on phones */
+.path-node { transform: translateX(calc(var(--x) * 0.45px)); }
+@media (min-width: 640px) {
+  .path-node { transform: translateX(calc(var(--x) * 1px)); }
+}
+
+/* show code exactly as typed: no << → ≪ or ++ → ⁺⁺ ligatures */
+pre.code,
+.font-mono,
+.lesson code,
+.rich code,
+.monaco-editor {
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0;
+}
