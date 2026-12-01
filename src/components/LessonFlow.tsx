@@ -1,11 +1,14 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import type { Chapter, LearnBlock, T } from "@/content/types";
+import { useStudyState } from "@/lib/studyState";
+
+import { useEffect, useMemo } from "react";
+import type { Chapter, CodeLanguage, LearnBlock, T } from "@/content/types";
 import { t } from "@/content/types";
 import { useLang } from "@/lib/i18n";
 import Bittu from "./Bittu";
 import CodeCard from "./CodeCard";
+import Playground from "./Playground";
 import WriteIt from "./WriteIt";
 import { makeBlank, type Blank } from "@/lib/blank";
 import Rich from "./Rich";
@@ -15,7 +18,7 @@ import { termsInText } from "@/content/glossary";
 /** One "message" in the lesson chat. A heading is shown on top of the message after it. */
 type Beat = { title?: T; block?: LearnBlock; write?: { code: string; blank: Blank } };
 
-function toBeats(blocks: LearnBlock[]): Beat[] {
+function toBeats(blocks: LearnBlock[], language: CodeLanguage): Beat[] {
   const beats: Beat[] = [{}]; // first beat = Bittu's hello
   let title: T | undefined;
   for (const b of blocks) {
@@ -24,7 +27,7 @@ function toBeats(blocks: LearnBlock[]): Beat[] {
       beats.push({ title, block: b });
       title = undefined;
       // right after a runnable example, let the learner type a line or two of it
-      if (b.type === "code" && b.runnable !== false) {
+      if (language === "cpp" && b.type === "code" && b.runnable !== false) {
         const blank = makeBlank(b.code);
         if (blank) beats.push({ write: { code: b.code, blank } });
       }
@@ -42,7 +45,7 @@ function Bubble({ children }: { children: React.ReactNode }) {
   );
 }
 
-function Callout({ kind, body }: { kind: "tip" | "warn" | "example"; body: T }) {
+function Callout({ kind, body, language }: { language: CodeLanguage; kind: "tip" | "warn" | "example"; body: T }) {
   const { tr } = useLang();
   const s = {
     example: { icon: "🧸", label: t("Think of it like this", "ऐसे समझो", "Aise samjho"), cls: "border-ok bg-ok-soft", head: "text-ok" },
@@ -57,13 +60,13 @@ function Callout({ kind, body }: { kind: "tip" | "warn" | "example"; body: T }) 
         <p className="lesson mt-1 !text-[1.06rem]">
           <Rich text={tr(body)} />
         </p>
-        <TermChips className="mt-2" terms={termsInText(body.en, 6)} />
+        {language === "cpp" && <TermChips className="mt-2" terms={termsInText(body.en, 6)} />}
       </div>
     </div>
   );
 }
 
-function BeatView({ beat, ch }: { beat: Beat; ch: Chapter }) {
+function BeatView({ beat, ch, language, studyKey }: { studyKey: string; language: CodeLanguage; beat: Beat; ch: Chapter }) {
   const { tr } = useLang();
   const b = beat.block;
   return (
@@ -74,7 +77,7 @@ function BeatView({ beat, ch }: { beat: Beat; ch: Chapter }) {
           <h2 className="text-2xl font-black leading-tight sm:text-[1.7rem]">{tr(beat.title)}</h2>
         </div>
       )}
-      {beat.write && <WriteIt code={beat.write.code} blank={beat.write.blank} />}
+      {beat.write && <WriteIt studyKey={studyKey} code={beat.write.code} blank={beat.write.blank} />}
       {!b && !beat.write && (
         <div className="flex items-start gap-4">
           <Bittu size="lg" />
@@ -92,22 +95,28 @@ function BeatView({ beat, ch }: { beat: Beat; ch: Chapter }) {
       {b?.type === "text" && (
         <Bubble>
           <Rich text={tr(b.body)} />
-          <TermChips className="mt-2.5" terms={termsInText(b.body.en, 6)} />
+          {language === "cpp" && <TermChips className="mt-2.5" terms={termsInText(b.body.en, 6)} />}
         </Bubble>
       )}
-      {(b?.type === "example" || b?.type === "tip" || b?.type === "warn") && <Callout kind={b.type} body={b.body} />}
-      {b?.type === "code" && <CodeCard code={b.code} caption={b.caption} runnable={b.runnable !== false} />}
+      {(b?.type === "example" || b?.type === "tip" || b?.type === "warn") && <Callout language={language} kind={b.type} body={b.body} />}
+      {b?.type === "code" && (language === "python" ? (
+        <div className="space-y-3">
+          {b.caption && <p className="lesson"><Rich text={tr(b.caption)} /></p>}
+          {b.runnable === false
+            ? <pre className="code overflow-auto rounded-xl bg-code p-4 text-code-fg">{b.code}</pre>
+            : <Playground studyKey={studyKey} language="python" initialCode={b.code} height={Math.min(360, Math.max(130, b.code.split("\n").length * 22 + 32))} />}
+        </div>
+      ) : <CodeCard studyKey={studyKey} code={b.code} caption={b.caption} runnable={b.runnable !== false} />)}
     </>
   );
 }
 
-export default function LessonFlow({ ch, onFinish }: { ch: Chapter; onFinish: () => void }) {
+export default function LessonFlow({ ch, onFinish, studyKey, language = "cpp" }: { studyKey: string; language?: CodeLanguage; ch: Chapter; onFinish: () => void }) {
   const { tr } = useLang();
-  const beats = useMemo(() => toBeats(ch.learn), [ch]);
-  const [k, setK] = useState(0); // how many beats are shown (index of the last one)
+  const beats = useMemo(() => toBeats(ch.learn, language), [ch, language]);
+  const [savedBeat, setK] = useStudyState(`${studyKey}/lesson`, 0);
+  const k = Math.min(savedBeat, beats.length - 1);
   const last = k === beats.length - 1;
-
-  useEffect(() => setK(0), [ch.slug]);
 
   // bring the newest message into view
   useEffect(() => {
@@ -133,7 +142,7 @@ export default function LessonFlow({ ch, onFinish }: { ch: Chapter; onFinish: ()
       <div className="mx-auto max-w-3xl space-y-5 px-4 pt-8">
         {beats.slice(0, k + 1).map((beat, i) => (
           <div key={i} id={`beat-${i}`} className="rise scroll-mt-36">
-            <BeatView beat={beat} ch={ch} />
+            <BeatView studyKey={`${studyKey}/beat/${i}`} language={language} beat={beat} ch={ch} />
           </div>
         ))}
       </div>

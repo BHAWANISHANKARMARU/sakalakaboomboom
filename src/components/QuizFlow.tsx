@@ -1,8 +1,10 @@
 "use client";
 
+import { useStudyState } from "@/lib/studyState";
+
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
-import type { Chapter } from "@/content/types";
+import type { CodeLanguage, Chapter } from "@/content/types";
 import { t } from "@/content/types";
 import { ui, useLang } from "@/lib/i18n";
 import { awardXp } from "@/lib/xp";
@@ -15,18 +17,19 @@ const Playground = dynamic(() => import("./Playground"), { ssr: false });
 
 type Status = "idle" | "right" | "wrong";
 
-export default function QuizFlow({ ch, xpKey, onFinish, onGoTask }: { ch: Chapter; xpKey: string; onFinish: () => void; onGoTask: () => void }) {
+export default function QuizFlow({ language = "cpp", ch, xpKey, onFinish, onGoTask }: { language?: CodeLanguage; ch: Chapter; xpKey: string; onFinish: () => void; onGoTask: () => void }) {
   const { tr } = useLang();
   const qs = ch.practice;
-  const [i, setI] = useState(0);
-  const [picked, setPicked] = useState<number | null>(null);
-  const [status, setStatus] = useState<Status>("idle");
-  const [missed, setMissed] = useState(false); // wrong at least once on this question
-  const [firstTry, setFirstTry] = useState(0);
-  const [earned, setEarned] = useState(0);
-  const [finished, setFinished] = useState(false);
+  const [savedQuestion, setI] = useStudyState(`${xpKey}/quiz/i`, 0);
+  const [picked, setPicked] = useStudyState<number | null>(`${xpKey}/quiz/picked`, null);
+  const [status, setStatus] = useStudyState<Status>(`${xpKey}/quiz/status`, "idle");
+  const [missed, setMissed] = useStudyState(`${xpKey}/quiz/missed`, false); // wrong at least once on this question
+  const [firstTry, setFirstTry] = useStudyState(`${xpKey}/quiz/firstTry`, 0);
+  const [earned, setEarned] = useStudyState(`${xpKey}/quiz/earned`, 0);
+  const [finished, setFinished] = useStudyState(`${xpKey}/quiz/finished`, false);
   const [shakeKey, setShakeKey] = useState(0);
   const [boom, setBoom] = useState(0);
+  const i = Math.min(savedQuestion, Math.max(0, qs.length - 1));
   const q = qs[i];
 
   const restart = () => {
@@ -38,7 +41,6 @@ export default function QuizFlow({ ch, xpKey, onFinish, onGoTask }: { ch: Chapte
     setEarned(0);
     setFinished(false);
   };
-  useEffect(restart, [ch.slug]);
 
   const check = () => {
     if (picked === null) return;
@@ -140,7 +142,7 @@ export default function QuizFlow({ ch, xpKey, onFinish, onGoTask }: { ch: Chapte
             <p className="lesson mb-4 mt-2 text-muted">
               <Rich text={tr(ch.tryIt.prompt)} />
             </p>
-            <Playground key={ch.slug} initialCode={ch.tryIt.code} height={300} />
+            <Playground studyKey={`${xpKey}/practice`} language={language} key={ch.slug} initialCode={ch.tryIt.code} height={300} />
           </div>
         )}
       </div>
@@ -174,7 +176,7 @@ export default function QuizFlow({ ch, xpKey, onFinish, onGoTask }: { ch: Chapte
         <h2 className="rich mt-2 text-2xl font-extrabold leading-snug sm:text-[1.7rem]">
           <Rich text={tr(q.q)} />
         </h2>
-        <TermChips className="mt-3" terms={termsInText(q.q.en, 4)} />
+        {language === "cpp" && <TermChips className="mt-3" terms={termsInText(q.q.en, 4)} />}
         <div key={shakeKey} className={`mt-8 grid gap-3 sm:grid-cols-2 ${shakeKey ? "shake" : ""}`}>
           {q.options.map((o, k) => (
             <button key={k} disabled={status !== "idle"} onClick={() => setPicked(k)} className={`tile ${tileState(k)}`}>

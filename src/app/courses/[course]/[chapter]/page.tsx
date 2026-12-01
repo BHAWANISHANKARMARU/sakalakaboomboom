@@ -9,7 +9,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ course: string; chapter: string }> }) {
   const { course, chapter } = await params;
   const ch = getCourse(course)?.chapters.find((x) => x.slug === chapter);
-  return { title: ch ? `${ch.title.en} — C++ Seekho` : "C++ Seekho" };
+  return { title: ch ? `${ch.title.en} — Seekho` : "Seekho" };
 }
 
 export default async function ChapterPage({ params }: { params: Promise<{ course: string; chapter: string }> }) {
@@ -17,5 +17,5 @@ export default async function ChapterPage({ params }: { params: Promise<{ course
   const course = getCourse(courseSlug);
   const index = course?.chapters.findIndex((x) => x.slug === chapter) ?? -1;
   if (!course || index < 0) notFound();
-  return <ChapterView course={course} index={index} />;
+  return <ChapterView key={`${courseSlug}/${chapter}`} course={course} index={index} />;
 }

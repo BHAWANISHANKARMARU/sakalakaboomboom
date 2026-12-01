@@ -1,5 +1,7 @@
 "use client";
 
+import { useStudyState } from "@/lib/studyState";
+
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { Chapter, Task } from "@/content/types";
@@ -7,6 +9,7 @@ import { t } from "@/content/types";
 import { ui, useLang } from "@/lib/i18n";
 import { runCode, sameOutput, type RunResponse } from "@/lib/runCode";
 import { awardXp } from "@/lib/xp";
+import type { CodeLanguage } from "@/content/types";
 import { highlightCpp } from "@/lib/highlight";
 import CodeEditor from "./CodeEditor";
 import Confetti from "./Confetti";
@@ -32,7 +35,7 @@ function useTaskPassed(keys: string[]) {
   return { passed, mark };
 }
 
-function Problem({ task, i }: { task: Task; i: number }) {
+function Problem({ task, i, language }: { task: Task; i: number; language: CodeLanguage }) {
   const { tr } = useLang();
   const [showHint, setShowHint] = useState(false);
   const [showSol, setShowSol] = useState(false);
@@ -78,7 +81,7 @@ function Problem({ task, i }: { task: Task; i: number }) {
         {showSol && (
           <div className="rise">
             <p className="mb-2 text-sm font-bold text-warn">{tr(t("Try on your own first — that's how you really learn!", "पहले खुद कोशिश करो — असली सीख वहीं है!", "Pehle khud try karo — asli seekh wahi hai!"))}</p>
-            <pre className="code overflow-x-auto rounded-xl border-2 border-line bg-code p-4 text-code-fg">{highlightCpp(task.solution)}</pre>
+            <pre className="code overflow-x-auto rounded-xl border-2 border-line bg-code p-4 text-code-fg">{language === "python" ? task.solution : highlightCpp(task.solution)}</pre>
           </div>
         )}
       </div>
@@ -86,11 +89,12 @@ function Problem({ task, i }: { task: Task; i: number }) {
   );
 }
 
-export default function TaskWorkspace({ ch, keyPrefix, onPass, nextHref }: { ch: Chapter; keyPrefix: string; onPass: () => void; nextHref?: string }) {
+export default function TaskWorkspace({ ch, keyPrefix, onPass, nextHref, language = "cpp" }: { ch: Chapter; keyPrefix: string; onPass: () => void; nextHref?: string; language?: CodeLanguage }) {
   const { tr } = useLang();
   const keys = ch.tasks.map((_, i) => `${keyPrefix}/${i}`);
   const { passed, mark } = useTaskPassed(keys);
-  const [ti, setTi] = useState(0);
+  const [savedTask, setTi] = useStudyState(`${keyPrefix}/selected`, 0);
+  const ti = Math.min(savedTask, ch.tasks.length - 1);
   const task = ch.tasks[ti];
   const storageKey = keys[ti];
 
@@ -101,7 +105,6 @@ export default function TaskWorkspace({ ch, keyPrefix, onPass, nextHref }: { ch:
   const [gained, setGained] = useState(false);
   const [boom, setBoom] = useState(0);
 
-  useEffect(() => setTi(0), [ch.slug]);
 
   // load this task's saved draft
   useEffect(() => {
@@ -125,11 +128,11 @@ export default function TaskWorkspace({ ch, keyPrefix, onPass, nextHref }: { ch:
   const execute = async (m: "run" | "submit") => {
     setMode(m);
     setVerdict(null);
-    const r = await runCode(code, task.input || "");
+    const r = await runCode(code, task.input || "", language);
     setResult(r);
     setMode(null);
     if (m === "run" || r.error) return;
-    const ok = !r.compileError && sameOutput(r.stdout || "", task.expected);
+    const ok = (language === "cpp" || r.ok === true) && !r.compileError && sameOutput(r.stdout || "", task.expected);
     setVerdict(ok ? "pass" : "fail");
     if (ok) {
       mark(ti);
@@ -162,14 +165,14 @@ export default function TaskWorkspace({ ch, keyPrefix, onPass, nextHref }: { ch:
           </div>
         )}
         <div className="min-h-0 flex-1 overflow-y-auto">
-          <Problem task={task} i={ti} />
+          <Problem language={language} task={task} i={ti} />
         </div>
       </div>
 
       {/* right: editor + console */}
       <div className="flex min-h-0 flex-col">
         <div className="flex items-center gap-2 border-b-2 border-line bg-surface px-3 py-2">
-          <span className="font-mono text-xs font-bold text-muted">main.cpp</span>
+          <span className="font-mono text-xs font-bold text-muted">{language === "python" ? "main.py" : "main.cpp"}</span>
           {passed[ti] && <span className="rounded-lg bg-ok-soft px-2 py-0.5 text-xs font-extrabold text-ok">✓ {tr(ui.done)}</span>}
           <button onClick={() => { update(task.starter); setResult(null); setVerdict(null); }} className="btn ml-auto">
             {tr(ui.reset)}
@@ -182,7 +185,7 @@ export default function TaskWorkspace({ ch, keyPrefix, onPass, nextHref }: { ch:
           </button>
         </div>
         <div className="h-[380px] min-h-0 lg:h-auto lg:flex-1">
-          <CodeEditor value={code} onChange={update} height="100%" />
+          <CodeEditor language={language} value={code} onChange={update} height="100%" />
         </div>
 
         <div className="flex max-h-[45%] min-h-[150px] flex-col border-t-2 border-line">

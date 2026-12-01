@@ -1,5 +1,7 @@
 "use client";
 
+import { useStudyState } from "@/lib/studyState";
+
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { highlightCpp } from "@/lib/highlight";
@@ -20,7 +22,7 @@ const Playground = dynamic(() => import("./Playground"), { ssr: false });
  * Code example inside a lesson. Starts in "line by line" mode: one line lights
  * up at a time and Bittu explains it right below. At the end it runs the code.
  */
-export default function CodeCard({ code, caption, runnable = true }: { code: string; caption?: T; runnable?: boolean }) {
+export default function CodeCard({ code, caption, studyKey, runnable = true }: { studyKey?: string; code: string; caption?: T; runnable?: boolean }) {
   const { tr } = useLang();
   const lines = code.split("\n");
   const steps = useMemo(
@@ -36,9 +38,10 @@ export default function CodeCard({ code, caption, runnable = true }: { code: str
   const runs = runnable && code.includes("main(");
   const needsInput = /\bcin\b|getline/.test(code);
 
-  const [mode, setMode] = useState<"walk" | "full" | "edit">(steps.length > 1 ? "walk" : "full");
-  const [si, setSi] = useState(0);
-  const [stdin, setStdin] = useState("");
+  const [mode, setMode] = useStudyState<"walk" | "full" | "edit">(studyKey && `${studyKey}/mode`, steps.length > 1 ? "walk" : "full");
+  const [savedLine, setSi] = useStudyState(studyKey && `${studyKey}/line`, 0);
+  const si = Math.min(savedLine, Math.max(0, steps.length - 1));
+  const [stdin, setStdin] = useStudyState(studyKey && `${studyKey}/input`, "");
   const [result, setResult] = useState<RunResponse | null>(null);
   const [running, setRunning] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -81,7 +84,7 @@ export default function CodeCard({ code, caption, runnable = true }: { code: str
   if (mode === "edit")
     return (
       <div className="my-6">
-        <Playground initialCode={code} height={Math.min(Math.max(lines.length * 22 + 30, 170), 460)} />
+        <Playground studyKey={studyKey} initialCode={code} height={Math.min(Math.max(lines.length * 22 + 30, 170), 460)} />
         <button onClick={() => setMode("full")} className="btn mt-2">
           ✕ {tr(t("Close editor", "एडिटर बंद करो", "Editor band karo"))}
         </button>

@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useStudyState } from "@/lib/studyState";
+
+import { useMemo, useRef, useState } from "react";
 import type { Blank } from "@/lib/blank";
 import { starterFor } from "@/lib/blank";
 import { t } from "@/content/types";
@@ -25,14 +27,15 @@ const hash = (s: string) => {
 };
 
 /** "✍️ Now you write it" — type the missing line(s) of the program you just read. */
-export default function WriteIt({ code, blank }: { code: string; blank: Blank }) {
-  const { tr, lang } = useLang();
+export default function WriteIt({ code, blank, studyKey }: { studyKey: string; code: string; blank: Blank }) {
+  const { tr } = useLang();
   const placeholder = tr(t("write here", "यहाँ लिखो", "yahan likho"));
   const starter = useMemo(() => starterFor(code, blank, placeholder), [code, blank, placeholder]);
-  const [src, setSrc] = useState(starter);
+  const [draft, setSrc] = useStudyState<string | null>(`${studyKey}/draft`, null);
+  const src = draft ?? starter;
   const [busy, setBusy] = useState(false);
   const [mine, setMine] = useState<RunResponse | null>(null);
-  const [verdict, setVerdict] = useState<"pass" | "fail" | "empty" | null>(null);
+  const [verdict, setVerdict] = useStudyState<"pass" | "fail" | "empty" | null>(`${studyKey}/verdict`, null);
   const [hint, setHint] = useState(0); // 0 none, 1 first words, 2 full answer
   const [gained, setGained] = useState(false);
   const [boom, setBoom] = useState(0);
@@ -40,12 +43,6 @@ export default function WriteIt({ code, blank }: { code: string; blank: Blank })
   const two = blank.lines.length > 1;
   const [explainMode] = useExplainMode();
   const descriptions = explainMode === "pro" ? blank.answer.map((a, i) => proLine(a) ?? blank.explain[i]) : blank.explain;
-
-  // switching language changes the placeholder; reset only if the learner hasn't typed yet
-  useEffect(() => {
-    setSrc((cur) => (cur.includes("✍️") && verdict === null ? starter : cur));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [lang]);
 
   const check = async () => {
     // did the learner add any new line? (count lines, because the answer may also appear elsewhere)

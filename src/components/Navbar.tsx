@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { ui, useLang } from "@/lib/i18n";
 import { useXp } from "@/lib/xp";
 import LangSwitch from "./LangSwitch";
+import { courses } from "@/content";
 import ThemeToggle from "./ThemeToggle";
 
 export default function Navbar() {
@@ -13,9 +14,9 @@ export default function Navbar() {
   const { xp, streak } = useXp();
 
   const links = [
-    { href: "/courses/cpp", label: "C++ A→Z" },
-    { href: "/courses/dsa", label: "C++ for DSA" },
+    ...courses.map((course) => ({ href: `/courses/${course.slug}`, label: tr(course.title) })),
     { href: "/compiler", label: tr(ui.compiler) },
+    { href: "/python-playground", label: "Python Playground" },
   ];
 
   return (
@@ -32,7 +33,7 @@ export default function Navbar() {
             <Link
               key={l.href}
               href={l.href}
-              className={`whitespace-nowrap rounded-lg px-3 py-1.5 ${path.startsWith(l.href) ? "bg-accent-soft text-accent" : "text-muted hover:bg-surface hover:text-ink"}`}
+              className={`whitespace-nowrap rounded-lg px-3 py-1.5 ${(path === l.href || path.startsWith(l.href + "/")) ? "bg-accent-soft text-accent" : "text-muted hover:bg-surface hover:text-ink"}`}
             >
               {l.label}
             </Link>

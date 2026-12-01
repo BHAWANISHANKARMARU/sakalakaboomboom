@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect, useState } from "react";
+import { readStudyState } from "@/lib/studyState";
 import Link from "next/link";
 import { courses, getCourse } from "@/content";
 import { t } from "@/content/types";
@@ -15,7 +17,10 @@ export default function CourseView({ slug }: { slug: string }) {
   const { stepsOf, isComplete } = useProgress();
   const completed = course.chapters.filter((c) => isComplete(slug, c.slug)).length;
   const pct = Math.round((completed / course.chapters.length) * 100);
-  const currentIdx = Math.max(0, course.chapters.findIndex((c) => !isComplete(slug, c.slug)));
+  const [recent, setRecent] = useState("");
+  useEffect(() => setRecent(readStudyState(`recent/${slug}`, "")), [slug]);
+  const recentIdx = course.chapters.findIndex((c) => c.slug === recent && !isComplete(slug, c.slug));
+  const currentIdx = recentIdx >= 0 ? recentIdx : Math.max(0, course.chapters.findIndex((c) => !isComplete(slug, c.slug)));
   const current = course.chapters[currentIdx];
 
   return (

@@ -1,5 +1,6 @@
 "use client";
 
+import type { CodeLanguage } from "@/content/types";
 import Editor, { type BeforeMount } from "@monaco-editor/react";
 import { ui, useLang } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme";
@@ -55,9 +56,11 @@ export default function CodeEditor({
   value,
   onChange,
   height = 320,
+  language = "cpp",
 }: {
   value: string;
   onChange: (v: string) => void;
+  language?: CodeLanguage;
   height?: number | string;
 }) {
   const { tr } = useLang();
@@ -65,7 +68,7 @@ export default function CodeEditor({
   return (
     <Editor
       height={height}
-      language="cpp"
+      language={language}
       theme={theme === "dark" ? "seekho-dark" : "seekho-light"}
       value={value}
       beforeMount={defineThemes}

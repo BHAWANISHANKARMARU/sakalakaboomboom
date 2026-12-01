@@ -1,5 +1,7 @@
 "use client";
 
+import { saveStudyState, useStudyState } from "@/lib/studyState";
+
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useEffect, useMemo, useState } from "react";
@@ -17,19 +19,24 @@ const TaskWorkspace = dynamic(() => import("./TaskWorkspace"), { ssr: false });
 
 export default function ChapterView({ course, index }: { course: Course; index: number }) {
   const { tr } = useLang();
+  const language = course.language ?? "cpp";
   const ch = course.chapters[index];
   const next = course.chapters[index + 1];
   const { stepsOf, markDone } = useProgress();
   const done = stepsOf(course.slug, ch.slug);
-  const [step, setStep] = useState<Step>("learn");
+  const key = `${course.slug}/${ch.slug}`;
+  const [savedStep, setStep] = useStudyState<Step | null>(`${key}/step`, null);
+  const step = savedStep ?? (done.includes("practice") ? "task" : done.includes("learn") ? "practice" : "learn");
   const [defsOpen, setDefsOpen] = useState(false);
   const chapterTerms = useMemo(() => {
+    if (language !== "cpp") return [];
     const code = ch.learn.map((b) => (b.type === "code" ? b.code : b.type === "heading" ? "" : [...b.body.en.matchAll(/`([^`]+)`/g)].map((m) => m[1]).join("\n"))).join("\n");
     return findTerms(code);
-  }, [ch]);
-  const key = `${course.slug}/${ch.slug}`;
-
-  useEffect(() => setStep("learn"), [ch.slug]);
+  }, [ch, language]);
+  useEffect(() => {
+    saveStudyState("recent", key);
+    saveStudyState(`recent/${course.slug}`, ch.slug);
+  }, [key, course.slug, ch.slug]);
 
   const go = (s: Step) => {
     setStep(s);
@@ -91,6 +98,8 @@ export default function ChapterView({ course, index }: { course: Course; index: 
       {defsOpen && <DefModal terms={chapterTerms} onClose={() => setDefsOpen(false)} />}
       {step === "learn" && (
         <LessonFlow
+          studyKey={key}
+          language={language}
           ch={ch}
           onFinish={() => {
             markDone(course.slug, ch.slug, "learn");
@@ -100,10 +109,11 @@ export default function ChapterView({ course, index }: { course: Course; index: 
         />
       )}
       {step === "practice" && (
-        <QuizFlow ch={ch} xpKey={key} onFinish={() => markDone(course.slug, ch.slug, "practice")} onGoTask={() => go("task")} />
+        <QuizFlow language={language} ch={ch} xpKey={key} onFinish={() => markDone(course.slug, ch.slug, "practice")} onGoTask={() => go("task")} />
       )}
       {step === "task" && (
         <TaskWorkspace
+          language={language}
           ch={ch}
           keyPrefix={`task:${key}`}
           onPass={() => markDone(course.slug, ch.slug, "task")}

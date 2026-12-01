@@ -1,5 +1,8 @@
 "use client";
 
+import { useEffect, useState } from "react";
+import { readStudyState } from "@/lib/studyState";
+
 import Link from "next/link";
 import { courses } from "@/content";
 import { t } from "@/content/types";
@@ -21,7 +24,13 @@ export default function HomeView() {
         resume = { course: c, i };
         break outer;
       }
-  const started = chaptersDone > 0 || xp > 0;
+  const [recent, setRecent] = useState("");
+  useEffect(() => setRecent(readStudyState("recent", "")), []);
+  const [recentCourse, recentChapter] = recent.split("/");
+  const lastCourse = courses.find((course) => course.slug === recentCourse);
+  const lastIndex = lastCourse?.chapters.findIndex((chapter) => chapter.slug === recentChapter) ?? -1;
+  if (lastCourse && lastIndex >= 0) resume = { course: lastCourse, i: lastIndex };
+  const started = chaptersDone > 0 || xp > 0 || lastIndex >= 0;
   const rc = resume.course.chapters[resume.i];
 
   return (
@@ -31,7 +40,7 @@ export default function HomeView() {
         <div className="rounded-2xl border-2 border-line p-6 sm:p-8">
           <div className="text-4xl">👋</div>
           <h1 className="mt-3 text-3xl font-black sm:text-4xl">
-            {started ? tr(t("Welcome back!", "फिर से स्वागत है!", "Welcome back!")) : tr(t("Namaste! Let's learn C++", "नमस्ते! चलो C++ सीखें", "Namaste! Chalo C++ seekhein"))}
+            {started ? tr(t("Welcome back!", "फिर से स्वागत है!", "Welcome back!")) : tr(t("Namaste! Let's code", "नमस्ते! चलो कोडिंग सीखें", "Namaste! Chalo coding seekhein"))}
           </h1>
           <p className="lesson mt-2 max-w-xl text-muted">
             {tr(t(

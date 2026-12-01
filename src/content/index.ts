@@ -6,6 +6,8 @@ import { cppPart4 } from "./cpp-4";
 import { dsaA } from "./dsa-a";
 import { dsaB } from "./dsa-b";
 import { dsaC } from "./dsa-c";
+import { pythonChapters } from "./python";
+import { pythonAiMlChapters } from "./python-ai-ml";
 
 export const courses: Course[] = [
   {
@@ -33,6 +35,34 @@ export const courses: Course[] = [
     level: t("Zero → Ready for DSA", "ज़ीरो → DSA के लिए तैयार", "Zero → DSA ke liye ready"),
     color: "emerald",
     chapters: [...dsaA, ...dsaB, ...dsaC],
+  },
+  {
+    slug: "python",
+    language: "python",
+    emoji: "🐍",
+    title: t("Python Basics", "Python की बुनियाद", "Python Basics"),
+    tagline: t(
+      "Write your first Python program, then practice input, loops, collections, functions, errors and classes.",
+      "पहला Python प्रोग्राम लिखो, फिर इनपुट, लूप, कलेक्शन, फ़ंक्शन, एरर और क्लास सीखो।",
+      "Pehla Python program likho, phir input, loops, collections, functions, errors aur classes seekho.",
+    ),
+    level: t("Beginner", "शुरुआती", "Beginner"),
+    color: "violet",
+    chapters: pythonChapters,
+  },
+  {
+    slug: "python-ai-ml",
+    language: "python",
+    emoji: "🤖",
+    title: t("Python for AI/ML", "AI/ML के लिए Python", "Python for AI/ML"),
+    tagline: t(
+      "After Python Basics, learn to prepare data, make predictions and evaluate models. Build a small text classifier.",
+      "Python की बुनियाद के बाद डेटा तैयार करना, अनुमान लगाना और मॉडल जाँचना सीखो। एक छोटा टेक्स्ट क्लासिफ़ायर बनाओ।",
+      "Python Basics ke baad data prepare karna, predictions banana aur models evaluate karna seekho. Ek chhota text classifier banao.",
+    ),
+    level: t("Intro to AI/ML", "AI/ML की शुरुआत", "AI/ML ki shuruaat"),
+    color: "emerald",
+    chapters: pythonAiMlChapters,
   },
 ];
 

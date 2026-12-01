@@ -9,7 +9,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ course: string }> }) {
   const { course } = await params;
   const c = getCourse(course);
-  return { title: c ? `${c.title.en} — C++ Seekho` : "C++ Seekho" };
+  return { title: c ? `${c.title.en} — Seekho` : "Seekho" };
 }
 
 export default async function CoursePage({ params }: { params: Promise<{ course: string }> }) {

@@ -10,9 +10,9 @@ const deva = Noto_Sans_Devanagari({ subsets: ["devanagari"], variable: "--font-d
 const jb = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jb" });
 
 export const metadata: Metadata = {
-  title: "C++ Seekho — Learn C++ in English, Hindi & Hinglish",
+  title: "Seekho — Learn C++, Python & AI/ML",
   description:
-    "Learn C++ from zero to advanced and C++ for Data Structures, in super easy English, Hindi and Hinglish. Read, practice and solve tasks with a built-in compiler.",
+    "Learn C++, Python and AI/ML in English, Hindi and Hinglish. Practice with runnable examples, quizzes and coding tasks.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

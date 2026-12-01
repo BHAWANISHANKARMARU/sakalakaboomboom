@@ -39,7 +39,10 @@ export type Chapter = {
   tasks: Task[];
 };
 
+export type CodeLanguage = "cpp" | "python";
+
 export type Course = {
+  language?: CodeLanguage;
   slug: string;
   emoji: string;
   title: T;

@@ -1,5 +1,8 @@
 "use client";
 
+import { useStudyState } from "@/lib/studyState";
+
+import type { CodeLanguage } from "@/content/types";
 import { useState } from "react";
 import CodeEditor from "./CodeEditor";
 import { runCode, type RunResponse } from "@/lib/runCode";
@@ -40,29 +43,29 @@ export function Label({ children }: { children: React.ReactNode }) {
 }
 
 /** Editor + optional stdin + output. */
-export default function Playground({ initialCode, height = 280, showInput = true }: { initialCode: string; height?: number; showInput?: boolean }) {
+export default function Playground({ initialCode, height = 280, showInput = true, studyKey, language = "cpp" }: { initialCode: string; height?: number; showInput?: boolean; studyKey?: string; language?: CodeLanguage }) {
   const { tr } = useLang();
-  const [code, setCode] = useState(initialCode);
-  const [stdin, setStdin] = useState("");
+  const [code, setCode] = useStudyState(studyKey && `${studyKey}/code`, initialCode);
+  const [stdin, setStdin] = useStudyState(studyKey && `${studyKey}/stdin`, "");
   const [result, setResult] = useState<RunResponse | null>(null);
   const [running, setRunning] = useState(false);
 
   const run = async () => {
     setRunning(true);
-    setResult(await runCode(code, stdin));
+    setResult(await runCode(code, stdin, language));
     setRunning(false);
   };
 
   return (
     <div className="overflow-hidden rounded-2xl border-2 border-line">
       <div className="flex items-center gap-2 border-b-2 border-line bg-surface px-3 py-2">
-        <span className="font-mono text-xs font-bold text-muted">main.cpp</span>
+        <span className="font-mono text-xs font-bold text-muted">{language === "python" ? "main.py" : "main.cpp"}</span>
         <button onClick={() => { setCode(initialCode); setResult(null); }} className="btn ml-auto">
           {tr(ui.reset)}
         </button>
         <RunButton onClick={run} running={running} />
       </div>
-      <CodeEditor value={code} onChange={setCode} height={height} />
+      <CodeEditor language={language} value={code} onChange={setCode} height={height} />
       <div className={`grid border-t-2 border-line ${showInput ? "md:grid-cols-[1fr_2fr]" : ""}`}>
         {showInput && (
           <div className="border-b-2 border-line md:border-b-0 md:border-r-2">
