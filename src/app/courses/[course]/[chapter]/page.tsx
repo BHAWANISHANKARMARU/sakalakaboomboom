@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { courses, getCourse } from "@/content";
+import { chapterTitles } from "@/lib/site";
 import ChapterView from "@/components/ChapterView";
 
 export function generateStaticParams() {
@@ -11,7 +12,7 @@ export async function generateMetadata({ params }: { params: Promise<{ course: s
   const track = getCourse(course);
   const ch = track?.chapters.find((x) => x.slug === chapter);
   return ch && track ? {
-    title: `${ch.title.en} · ${track.title.en}`,
+    title: chapterTitles[`${course}/${chapter}`] ?? `${ch.title.en} · ${track.title.en}`,
     description: ch.intro.en.replace(/[`*]/g, ""),
     alternates: { canonical: `/courses/${course}/${chapter}` },
   } : {};

@@ -1,0 +1,201 @@
+query,path,role
+free online programming courses,/,primary
+learn coding online for beginners,/,related
+coding courses in Hindi and Hinglish,/,related
+interactive coding lessons online,/,related
+coding quizzes and exercises for beginners,/,related
+free online C++ compiler,/compiler,primary
+run C++ code online,/compiler,related
+C++ compiler with stdin,/compiler,related
+online C++17 compiler,/compiler,related
+online Python interpreter,/python-playground,primary
+run Python code online,/python-playground,related
+Python playground with input,/python-playground,related
+Python editor online for beginners,/python-playground,related
+C++ course for beginners,/courses/cpp,primary
+learn C++ online,/courses/cpp,related
+C++ tutorial in Hindi,/courses/cpp,related
+C++ programming practice for beginners,/courses/cpp,related
+first C++ program,/courses/cpp/hello-world,primary
+C++ hello world example,/courses/cpp/hello-world,related
+C++ main function explained,/courses/cpp/hello-world,related
+C++ output and comments,/courses/cpp/output-comments,primary
+how to print in C++,/courses/cpp/output-comments,related
+C++ cout and endl examples,/courses/cpp/output-comments,related
+C++ variables and data types,/courses/cpp/variables,primary
+C++ basic data types for beginners,/courses/cpp/variables,related
+how to declare variables in C++,/courses/cpp/variables,related
+C++ user input with cin,/courses/cpp/input,primary
+how to take input in C++,/courses/cpp/input,related
+std cin example,/courses/cpp/input,related
+C++ arithmetic operators,/courses/cpp/operators,primary
+C++ operators tutorial,/courses/cpp/operators,related
+modulo operator in C++,/courses/cpp/operators,related
+if else in C++,/courses/cpp/if-else,primary
+C++ conditional statements examples,/courses/cpp/if-else,related
+C++ if else practice,/courses/cpp/if-else,related
+switch case in C++,/courses/cpp/switch,primary
+C++ switch case example,/courses/cpp/switch,related
+break and default in C++ switch,/courses/cpp/switch,related
+C++ for while and do while loops,/courses/cpp/loops,primary
+loops in C++ for beginners,/courses/cpp/loops,related
+C++ loop examples,/courses/cpp/loops,related
+C++ star pattern programs,/courses/cpp/patterns,primary
+nested loops in C++,/courses/cpp/patterns,related
+C++ pattern printing practice,/courses/cpp/patterns,related
+C++ functions for beginners,/courses/cpp/functions,primary
+C++ function parameters and return values,/courses/cpp/functions,related
+how to write a function in C++,/courses/cpp/functions,related
+C++ arrays for beginners,/courses/cpp/arrays,primary
+how to declare an array in C++,/courses/cpp/arrays,related
+C++ array indexing example,/courses/cpp/arrays,related
+C++ strings for beginners,/courses/cpp/strings,primary
+std string examples,/courses/cpp/strings,related
+how to use strings in C++,/courses/cpp/strings,related
+C++ pointers and references,/courses/cpp/pointers,primary
+C++ dereference operator explained,/courses/cpp/pointers,related
+address of operator in C++,/courses/cpp/pointers,related
+C++ struct tutorial,/courses/cpp/structs,primary
+how to define a struct in C++,/courses/cpp/structs,related
+C++ structure example,/courses/cpp/structs,related
+C++ classes and objects,/courses/cpp/classes-objects,primary
+object oriented programming in C++ for beginners,/courses/cpp/classes-objects,related
+C++ class example,/courses/cpp/classes-objects,related
+C++ constructors and destructors,/courses/cpp/constructors,primary
+constructor example in C++,/courses/cpp/constructors,related
+when is a C++ destructor called,/courses/cpp/constructors,related
+C++ inheritance tutorial,/courses/cpp/inheritance,primary
+base and derived classes in C++,/courses/cpp/inheritance,related
+C++ inheritance example,/courses/cpp/inheritance,related
+C++ polymorphism and virtual functions,/courses/cpp/polymorphism,primary
+virtual function example in C++,/courses/cpp/polymorphism,related
+runtime polymorphism in C++,/courses/cpp/polymorphism,related
+C++ templates for beginners,/courses/cpp/templates,primary
+function template in C++,/courses/cpp/templates,related
+C++ template example,/courses/cpp/templates,related
+C++ exception handling,/courses/cpp/exceptions,primary
+try catch in C++,/courses/cpp/exceptions,related
+throw an exception in C++,/courses/cpp/exceptions,related
+modern C++ for beginners,/courses/cpp/modern-cpp,primary
+C++ lambda function example,/courses/cpp/modern-cpp,related
+C++ smart pointers explained,/courses/cpp/modern-cpp,related
+C++ for DSA,/courses/dsa,primary
+C++ STL for beginners,/courses/dsa,related
+C++ data structures tutorial,/courses/dsa,related
+learn C++ STL for coding practice,/courses/dsa,related
+C++ basics before DSA,/courses/dsa/hello-cpp,primary
+intro to C++ for data structures,/courses/dsa/hello-cpp,related
+beginner C++ program for DSA students,/courses/dsa/hello-cpp,related
+C++ variables for DSA,/courses/dsa/boxes,primary
+storing values in C++ variables,/courses/dsa/boxes,related
+C++ variables explained with examples,/courses/dsa/boxes,related
+C++ input for coding problems,/courses/dsa/input,primary
+read values with cin for DSA,/courses/dsa/input,related
+taking input in competitive programming C++,/courses/dsa/input,related
+C++ decisions for coding problems,/courses/dsa/if-else,primary
+writing conditions for DSA in C++,/courses/dsa/if-else,related
+branching in C++ for beginners,/courses/dsa/if-else,related
+C++ loops for coding problems,/courses/dsa/loops,primary
+loop practice for DSA beginners,/courses/dsa/loops,related
+repetition in C++ with examples,/courses/dsa/loops,related
+C++ functions for DSA,/courses/dsa/functions,primary
+write reusable functions for coding problems,/courses/dsa/functions,related
+function basics for C++ DSA,/courses/dsa/functions,related
+C++ arrays for DSA,/courses/dsa/arrays,primary
+array traversal in C++,/courses/dsa/arrays,related
+accessing array elements with a loop in C++,/courses/dsa/arrays,related
+C++ strings for DSA,/courses/dsa/strings,primary
+string indexing for C++ coding problems,/courses/dsa/strings,related
+handling words with C++ strings,/courses/dsa/strings,related
+C++ vector tutorial,/courses/dsa/vector,primary
+std vector push back example,/courses/dsa/vector,related
+dynamic arrays with C++ vectors,/courses/dsa/vector,related
+C++ pair and auto,/courses/dsa/pair,primary
+std pair first and second example,/courses/dsa/pair,related
+store two values in a C++ pair,/courses/dsa/pair,related
+C++ STL iterators,/courses/dsa/iterators,primary
+C++ begin and end iterators,/courses/dsa/iterators,related
+iterate over a C++ vector with iterators,/courses/dsa/iterators,related
+C++ STL sort tutorial,/courses/dsa/sort-tools,primary
+how to sort a vector in C++,/courses/dsa/sort-tools,related
+C++ reverse and sort examples,/courses/dsa/sort-tools,related
+C++ STL stack tutorial,/courses/dsa/stack,primary
+std stack push pop top example,/courses/dsa/stack,related
+LIFO stack in C++,/courses/dsa/stack,related
+C++ queue and deque,/courses/dsa/queue,primary
+std queue push and pop example,/courses/dsa/queue,related
+FIFO queue in C++,/courses/dsa/queue,related
+C++ STL set tutorial,/courses/dsa/set,primary
+store unique values in C++ set,/courses/dsa/set,related
+std set insert example,/courses/dsa/set,related
+C++ STL map tutorial,/courses/dsa/map,primary
+key value pairs with std map,/courses/dsa/map,related
+C++ map example for beginners,/courses/dsa/map,related
+C++ priority queue tutorial,/courses/dsa/priority-queue,primary
+std priority queue example,/courses/dsa/priority-queue,related
+max heap with C++ priority queue,/courses/dsa/priority-queue,related
+C++ structs for DSA,/courses/dsa/struct,primary
+group related data in a C++ struct,/courses/dsa/struct,related
+custom data type with C++ struct,/courses/dsa/struct,related
+C++ pointers for DSA,/courses/dsa/pointers,primary
+memory addresses in C++ explained,/courses/dsa/pointers,related
+pointer basics before linked lists in C++,/courses/dsa/pointers,related
+recursion in C++ for beginners,/courses/dsa/recursion,primary
+C++ recursion base case,/courses/dsa/recursion,related
+how recursion works in C++,/courses/dsa/recursion,related
+2D vector in C++,/courses/dsa/grid,primary
+C++ grid traversal,/courses/dsa/grid,related
+rows and columns with std vector,/courses/dsa/grid,related
+Python programming for beginners,/courses/python,primary
+learn Python online,/courses/python,related
+Python course in Hindi,/courses/python,related
+interactive Python exercises,/courses/python,related
+Python hello world example,/courses/python/hello-python,primary
+first Python program,/courses/python/hello-python,related
+how to print text in Python,/courses/python/hello-python,related
+Python variables and input,/courses/python/variables-and-input,primary
+convert input to integer in Python,/courses/python/variables-and-input,related
+add two numbers from input in Python,/courses/python/variables-and-input,related
+Python if else tutorial,/courses/python/conditions,primary
+conditional statements in Python,/courses/python/conditions,related
+Python indentation in if else,/courses/python/conditions,related
+Python for loop over a list,/courses/python/loops-and-lists,primary
+sum even numbers in Python,/courses/python/loops-and-lists,related
+Python lists and loops for beginners,/courses/python/loops-and-lists,related
+Python strings and dictionaries,/courses/python/strings-and-dictionaries,primary
+count word frequency in Python,/courses/python/strings-and-dictionaries,related
+Python dictionary get default example,/courses/python/strings-and-dictionaries,related
+Python functions and return values,/courses/python/functions,primary
+how to define a function in Python,/courses/python/functions,related
+Python function parameters example,/courses/python/functions,related
+Python try except tutorial,/courses/python/exceptions,primary
+catch ValueError in Python,/courses/python/exceptions,related
+handle invalid input in Python,/courses/python/exceptions,related
+Python classes and objects for beginners,/courses/python/classes,primary
+Python init and self explained,/courses/python/classes,related
+create a counter class in Python,/courses/python/classes,related
+Python for AI and machine learning,/courses/python-ai-ml,primary
+machine learning with Python for beginners,/courses/python-ai-ml,related
+learn ML with plain Python,/courses/python-ai-ml,related
+intro to supervised learning in Python,/courses/python-ai-ml,related
+features and labels in machine learning,/courses/python-ai-ml/features-and-labels,primary
+how to split features and labels in Python,/courses/python-ai-ml/features-and-labels,related
+supervised learning data example,/courses/python-ai-ml/features-and-labels,related
+data cleaning in Python for machine learning,/courses/python-ai-ml/cleaning-data,primary
+remove None values in Python,/courses/python-ai-ml/cleaning-data,related
+calculate mean ignoring missing values in Python,/courses/python-ai-ml/cleaning-data,related
+training and test data explained,/courses/python-ai-ml/train-and-test,primary
+train test split with Python lists,/courses/python-ai-ml/train-and-test,related
+why test data is held out in machine learning,/courses/python-ai-ml/train-and-test,related
+linear regression in plain Python,/courses/python-ai-ml/linear-regression,primary
+predict a value with a fitted line in Python,/courses/python-ai-ml/linear-regression,related
+slope and intercept for machine learning beginners,/courses/python-ai-ml/linear-regression,related
+nearest neighbor classification in Python,/courses/python-ai-ml/nearest-neighbor,primary
+one nearest neighbor example,/courses/python-ai-ml/nearest-neighbor,related
+classification using absolute distance in Python,/courses/python-ai-ml/nearest-neighbor,related
+classification accuracy in Python,/courses/python-ai-ml/evaluation,primary
+majority class baseline explained,/courses/python-ai-ml/evaluation,related
+how to calculate accuracy without scikit learn,/courses/python-ai-ml/evaluation,related
+Python text classification project for beginners,/courses/python-ai-ml/text-classifier-project,primary
+word overlap text classifier in Python,/courses/python-ai-ml/text-classifier-project,related
+classify short messages using Python sets,/courses/python-ai-ml/text-classifier-project,related
